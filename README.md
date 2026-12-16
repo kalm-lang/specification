@@ -12,7 +12,7 @@ The build produces static JavaScript/TypeScript package exports and separate PDF
 - [`scripts/`](scripts/): build, package, and release tooling.
 - [`templates/`](templates/): shared PDF layout templates.
 - [`tests/`](tests/): package, release, highlighting, and PDF layout checks.
-- [`generated/`](generated/): package API, edition/change modules, PDFs, and release bundles.
+- `generated/`: build output for the package API, edition/change modules, PDFs, and release bundles; it is not checked in.
 
 ## Versions and metadata
 
@@ -125,7 +125,8 @@ npm run build:pdfs -- --all --theme print
 npm run build:index
 ```
 
-`build:pdfs` only builds PDFs; `build:index` only refreshes package exports/modules. `--all` selects every edition and
+`build:pdfs` only builds PDFs; `build:index` generates package exports/modules from the Markdown sources. Run it before
+using the package API directly from a checkout. Release packages generate their own exports. `--all` selects every edition and
 its available companion; it cannot be combined with `--version`. `--theme all` explicitly selects all themes.
 `--output-dir <directory>` changes the PDF output directory.
 

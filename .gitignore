@@ -1,6 +1,5 @@
-generated/pdf/
-generated/release-packages/
+/generated/
 node_modules/
 tmp/
 *.tgz
-/generated/
+*.iml
