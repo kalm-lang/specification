@@ -50,8 +50,7 @@ GitHub Actions uses its built-in `GITHUB_TOKEN` to install the Kalm packages; no
 dependency package is private, grant this repository Actions read access in that package's **Manage Actions access**
 settings. For local installs, configure a GitHub Packages token with package read access as `KALM_PACKAGES_READ_TOKEN`.
 The checked-in `.npmrc` selects GitHub Packages for `@kalm-lang` and the lockfile records dependency versions and
-integrity hashes. The 1.2.0 highlighter entry pins the locally verified release tarball integrity and lets npm resolve its
-endpoint through the configured registry after publication. No sibling checkout or local tarball is required.
+integrity hashes. The 1.2.0 highlighter is installed from GitHub Packages. No sibling checkout or local tarball is required.
 
 ```sh
 npm ci
@@ -59,8 +58,8 @@ npm test
 ```
 
 Use `npm install` when intentionally updating dependencies and commit the resulting `package-lock.json`.
-The highlighter is pinned to `@kalm-lang/syntax-highlighting@1.2.0`. Before registry publication, use the
-[local workspace](https://github.com/kalm-lang/tools/blob/main/docs/workspace.md) to stage its verified tarball. `npm ci` verifies reproducible installs locally and in GitHub Actions.
+The highlighter is pinned to `@kalm-lang/syntax-highlighting@1.2.0`. The
+[local workspace](https://github.com/kalm-lang/tools/blob/main/docs/workspace.md) can also stage its verified tarball. `npm ci` verifies reproducible installs locally and in GitHub Actions.
 
 ## Use the published package
 
