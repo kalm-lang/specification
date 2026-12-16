@@ -17,13 +17,13 @@ export async function loadEditions(directory = root) {
     const names = (await readdir(path.join(directory, 'documents'))).filter(name => name.endsWith('.md')).sort();
     return Promise.all(names.map(async name => {
         const file = `documents/${name}`;
-        const markdown = await readFile(path.join(directory, file), 'utf8');
+        const markdown = (await readFile(path.join(directory, file), 'utf8')).replaceAll('\r\n', '\n');
         const metadata = frontMatter.parseFrontMatter(markdown, file);
         if (name !== `v${identityFor(metadata)}.md`) throw new Error(`${file} does not match its version and status`);
         const entry = {file, markdown, metadata};
         const changeFile = `changes/${name}`;
         try {
-            const changeMarkdown = await readFile(path.join(directory, changeFile), 'utf8');
+            const changeMarkdown = (await readFile(path.join(directory, changeFile), 'utf8')).replaceAll('\r\n', '\n');
             // Plain-Markdown companions inherit metadata from their target edition.
             entry.changes = {
                 file: changeFile,
